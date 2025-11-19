@@ -76,6 +76,7 @@ def get_current_user(token: str = Depends(oauth2_scheme),
             raise credentials_exception
         return user
 
+
 @router.delete("/delete", status_code=status.HTTP_204_NO_CONTENT)
 def question_delete(_question_delete: question_schema.QuestionDelete,
                     db: Session = Depends(get_db),
